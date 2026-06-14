@@ -1,0 +1,130 @@
+Sales Prediction Project — Run Steps (Detailed)
+
+Folder: c:/Users/manas/OneDrive/Desktop/Sales
+Main script: sales_prediction.py
+
+------------------------------------------------------------
+1) Verify required files are present
+------------------------------------------------------------
+Make sure these exist in the project folder:
+- sales_prediction.py
+- advertising.csv
+- requirements.txt
+- (optional) reports/ (it will be created automatically)
+
+You should see (at minimum): advertising.csv and sales_prediction.py.
+
+------------------------------------------------------------
+2) Open a terminal in the project folder
+------------------------------------------------------------
+In Windows, open:
+- Command Prompt OR PowerShell
+
+Then set the working directory to this folder:
+- c:/Users/manas/OneDrive/Desktop/Sales
+
+Common ways:
+- In VSCode terminal: “Terminal -> New Terminal” (it should start in the repo folder)
+- Or manually: CD into the folder.
+
+------------------------------------------------------------
+3) Create and activate a virtual environment (recommended)
+------------------------------------------------------------
+Run the following commands:
+
+Command Prompt / PowerShell:
+1) Create venv:
+   python -m venv venv
+
+2) Activate it:
+   venv\Scripts\activate
+
+After activation, your terminal prompt should show (venv) at the beginning.
+
+------------------------------------------------------------
+4) Install dependencies
+------------------------------------------------------------
+Install packages listed in requirements.txt:
+
+pip install -r requirements.txt
+
+If you already installed them, pip will typically say everything is satisfied.
+
+------------------------------------------------------------
+5) Run the project
+------------------------------------------------------------
+Run the main script:
+
+python sales_prediction.py
+
+What happens during execution:
+- Loads advertising.csv
+- Trains a RandomForestRegressor to predict Sales using TV, Radio, Newspaper
+- Prints test metrics:
+  - Test MAE
+  - Test R²
+- Generates report outputs under the reports/ folder
+
+Then the script prompts for interactive input:
+- Enter TV:
+- Enter Radio:
+- Enter Newspaper:
+
+After you enter values, it prints:
+- Predicted Sales: <number>
+
+------------------------------------------------------------
+6) Check generated outputs
+------------------------------------------------------------
+After running, confirm that these files exist:
+
+reports/actual_vs_pred.csv
+reports/metrics.csv
+reports/feature_importance.csv
+reports/actual_vs_pred.png
+reports/feature_importance.png
+
+What each is for:
+- actual_vs_pred.csv: Actual vs Predicted pairs (good for plotting in Power BI)
+- metrics.csv: MAE and R² in a table-friendly CSV format
+- feature_importance.csv: Random Forest feature importance values
+- actual_vs_pred.png: scatter plot Actual vs Predicted with y=x reference line
+- feature_importance.png: bar chart of feature importance
+
+------------------------------------------------------------
+7) Optional: run non-interactively (skip prompts)
+------------------------------------------------------------
+If you only want model training + report generation (no input prompts), set:
+
+Windows (PowerShell):
+$env:SKIP_INPUT="1"; python sales_prediction.py
+
+Windows (Command Prompt):
+set SKIP_INPUT=1 && python sales_prediction.py
+
+This will skip the TV/Radio/Newspaper input section.
+
+------------------------------------------------------------
+8) Troubleshooting
+------------------------------------------------------------
+A) advertising.csv not found
+- Ensure you run the command from the project folder.
+- The script expects advertising.csv in the current working directory.
+
+B) Python not found / wrong version
+- Use Python 3.9+.
+- Check with: python --version
+
+C) Missing dependencies
+- Re-run: pip install -r requirements.txt
+
+------------------------------------------------------------
+Minimal command sequence (copy/paste)
+------------------------------------------------------------
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python sales_prediction.py
+
+(Then enter TV/Radio/Newspaper when prompted.)
+

@@ -1,0 +1,4 @@
+- [ ] Update sales_prediction.py to generate Power BI-ready CSVs under reports/
+- [ ] Generate matplotlib PNG graphs under reports/
+- [ ] Update README.md with Power BI import + suggested visuals
+- [ ] Run python sales_prediction.py and verify reports/ outputs exist
